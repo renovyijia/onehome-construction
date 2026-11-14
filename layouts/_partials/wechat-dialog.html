@@ -1,0 +1,14 @@
+{{- $b := site.Data.business -}}
+<dialog class="wechat-dialog" data-wechat-dialog aria-labelledby="wechat-title">
+  <form method="dialog" class="dlg-close-form"><button class="dlg-close" aria-label="{{ i18n "close" }}">×</button></form>
+  <div class="wechat-body">
+    <span class="wechat-icon">{{ partial "icon.html" "wechat" }}</span>
+    <h2 id="wechat-title">{{ i18n "contact_wechat" }}</h2>
+    {{- with resources.Get "images/wechat-qr.png" }}
+    <img class="wechat-qr" src="{{ (.Resize "480x").RelPermalink }}" width="240" height="240" alt="WeChat QR {{ $b.wechat }}">
+    {{- end }}
+    <p class="wechat-id"><span>{{ $b.wechat }}</span>
+      <button type="button" class="btn btn-sm btn-outline" data-copy="{{ $b.wechat }}" data-copied="{{ i18n "copied" }}">{{ i18n "copy" }}</button></p>
+    <p class="muted small">{{ if eq site.Language.Lang "zh" }}复制微信号后，在微信中「添加朋友」搜索即可。{{ else }}Copy the ID, then search it under "Add Contacts" in WeChat.{{ end }}</p>
+  </div>
+</dialog>

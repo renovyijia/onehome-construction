@@ -1,0 +1,71 @@
+{{- $b := site.Data.business -}}
+{{- $zh := eq site.Language.Lang "zh" -}}
+<form class="quote-form" action="{{ site.Params.formAction }}" method="POST" data-quote-form
+      data-success="{{ i18n "form_success" }}" data-error="{{ i18n "form_error" }} {{ cond $zh $b.phoneZhDisplay $b.phoneDisplay }}." data-sending="{{ i18n "form_sending" }}">
+  <input type="hidden" name="_subject" value="{{ if $zh }}[中文] 新估价请求 — 亿居工程网站{{ else }}New estimate request — OneHome Construction website{{ end }}">
+  <input type="hidden" name="language" value="{{ site.Language.LanguageName }}">
+  <input type="hidden" name="page" value="{{ .Permalink }}">
+  <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <div class="field-row">
+    <label class="field"><span>{{ i18n "form_name" }} *</span>
+      <input name="name" type="text" autocomplete="name" required></label>
+    {{- if $zh }}
+    <label class="field"><span>{{ i18n "form_wechat" }} *</span>
+      <input name="wechat" type="text" autocomplete="off" required></label>
+    {{- else }}
+    <label class="field"><span>{{ i18n "form_phone" }} *</span>
+      <input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+    {{- end }}
+  </div>
+  <div class="field-row">
+    {{- if $zh }}
+    <label class="field"><span>{{ i18n "form_phone" }}</span>
+      <input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+    {{- end }}
+    <label class="field"><span>{{ i18n "form_email" }}</span>
+      <input name="email" type="email" autocomplete="email"></label>
+    {{- if not $zh }}
+    <label class="field"><span>{{ i18n "form_location" }} *</span>
+      <input name="location" type="text" autocomplete="street-address" required></label>
+    {{- end }}
+  </div>
+  {{- if $zh }}
+  <label class="field"><span>{{ i18n "form_location" }} *</span>
+    <input name="location" type="text" autocomplete="street-address" required></label>
+  {{- end }}
+  <div class="field-row">
+    <label class="field"><span>{{ i18n "form_service" }} *</span>
+      <select name="service" required>
+        <option value="">{{ i18n "form_select" }}</option>
+        {{- with site.GetPage "/services" }}{{ range .Pages.ByWeight }}<option>{{ .LinkTitle }}</option>{{ end }}{{ end }}
+        {{- with site.GetPage "/multiplex" }}<option>{{ .LinkTitle }}</option>{{ end }}
+        <option>{{ i18n "service_other" }}</option>
+      </select></label>
+    <label class="field"><span>{{ i18n "form_timeline" }}</span>
+      <select name="timeline">
+        <option value="">{{ i18n "form_select" }}</option>
+        <option>{{ i18n "timeline_asap" }}</option><option>{{ i18n "timeline_3m" }}</option>
+        <option>{{ i18n "timeline_6m" }}</option><option>{{ i18n "timeline_plan" }}</option>
+      </select></label>
+  </div>
+  <label class="field"><span>{{ i18n "form_budget" }}</span>
+    <select name="budget">
+      <option value="">{{ i18n "form_select" }}</option>
+      <option>{{ i18n "budget_1" }}</option><option>{{ i18n "budget_2" }}</option><option>{{ i18n "budget_3" }}</option>
+      <option>{{ i18n "budget_4" }}</option><option>{{ i18n "budget_unsure" }}</option>
+    </select></label>
+  <label class="field"><span>{{ i18n "form_message" }}</span>
+    <textarea name="message" rows="4" placeholder="{{ i18n "form_message_ph" }}"></textarea></label>
+  <fieldset class="field pref">
+    <legend>{{ i18n "form_preferred" }}</legend>
+    {{- $opts := cond $zh (slice "WeChat" "Phone" "Email") (slice "Phone" "WhatsApp" "Email") }}
+    {{- range $i, $o := $opts }}
+    <label class="chip"><input type="radio" name="preferred_contact" value="{{ $o }}"{{ if eq $i 0 }} checked{{ end }}>
+      <span>{{ if $zh }}{{ index (dict "WeChat" "微信" "Phone" "电话" "Email" "邮箱") $o }}{{ else }}{{ $o }}{{ end }}</span></label>
+    {{- end }}
+  </fieldset>
+  <button class="btn btn-primary btn-lg" type="submit">{{ i18n "form_submit" }} {{ partial "icon.html" "arrow" }}</button>
+  <p class="form-note small muted">{{ i18n "form_privacy" }}</p>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>

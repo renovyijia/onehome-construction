@@ -1,0 +1,161 @@
+{{ define "main" }}
+{{- $lang := site.Language.Lang -}}
+{{- $b := site.Data.business -}}
+{{- $p := .Params -}}
+{{- $contact := site.GetPage "/contact" -}}
+
+<section class="hero">
+  <div class="hero-media">
+    {{ partial "img.html" (dict "src" site.Params.heroImage "alt" $p.heroAlt "widths" (slice 640 960 1280 1600 2000) "sizes" "100vw" "eager" true) }}
+  </div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow light">{{ i18n "tag_line" }}</p>
+    <h1>{{ $p.heading | safeHTML }}</h1>
+    <p class="lede">{{ $p.lede }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="{{ $contact.RelPermalink }}#quote">{{ i18n "cta_quote" }} {{ partial "icon.html" "arrow" }}</a>
+      {{ partial "secondary-cta.html" . }}
+    </div>
+  </div>
+  <div class="hero-trust">
+    <ul class="wrap">
+      <li>{{ partial "icon.html" "family" }}<span>{{ i18n "trust_family" }}</span></li>
+      <li>{{ partial "icon.html" "shield" }}<span>{{ i18n "trust_wsib" }}</span></li>
+      <li>{{ partial "icon.html" "shield" }}<span>{{ i18n "trust_insured" }}</span></li>
+      <li>{{ partial "icon.html" "globe" }}<span>{{ i18n "trust_bilingual" }}</span></li>
+    </ul>
+  </div>
+</section>
+
+{{/* ---------- Services ---------- */}}
+<section class="section" id="services">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">{{ i18n "home_services_eyebrow" }}</p>
+      <h2>{{ i18n "home_services_title" }}</h2>
+      <p class="lede">{{ i18n "home_services_lede" }}</p>
+    </header>
+    {{ partial "service-cards.html" . }}
+  </div>
+</section>
+
+{{/* ---------- Multiplex feature ---------- */}}
+{{- with site.GetPage "/multiplex" }}
+<section class="section dark multiplex-band">
+  <div class="wrap split">
+    <div class="split-media">
+      {{ partial "img.html" (dict "src" "images/projects/ig-foundation-poured-concrete-walls.jpg" "alt" .Title "widths" (slice 360) "ratio" 0.75 "sizes" "(min-width: 900px) 40vw, 100vw") }}
+      {{ partial "img.html" (dict "src" "images/projects/ig-concrete-pump-foundation-pour.jpg" "alt" "" "widths" (slice 360) "ratio" 0.75 "sizes" "(min-width: 900px) 20vw, 50vw" "class" "inset") }}
+    </div>
+    <div class="split-copy">
+      <p class="eyebrow light">{{ i18n "home_multiplex_eyebrow" }}</p>
+      <h2>{{ .Params.teaserTitle }}</h2>
+      <p class="lede">{{ .Params.teaser }}</p>
+      <ol class="mini-steps">
+        {{- range .Params.phases }}<li><strong>{{ .t }}</strong><span>{{ .short }}</span></li>{{ end }}
+      </ol>
+      <a class="btn btn-light" href="{{ .RelPermalink }}">{{ i18n "cta_learn" }} {{ partial "icon.html" "arrow" }}</a>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{/* ---------- Story ---------- */}}
+{{- with site.GetPage "/about" }}
+<section class="section story">
+  <div class="wrap story-grid">
+    <div>
+      <p class="eyebrow">{{ i18n "home_story_eyebrow" }}</p>
+      <h2>{{ .Params.storyTitle }}</h2>
+      <p class="lede">{{ .Params.storyLede }}</p>
+      <a class="text-link" href="{{ .RelPermalink }}">{{ .LinkTitle }} {{ partial "icon.html" "arrow" }}</a>
+    </div>
+    <ol class="timeline">
+      {{- range .Params.timeline }}
+      <li><span class="tl-place">{{ .place }}</span><h3>{{ .title }}</h3><p>{{ .text }}</p></li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+{{- end }}
+
+{{/* ---------- Process ---------- */}}
+<section class="section paper">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">{{ i18n "home_process_eyebrow" }}</p>
+      <h2>{{ i18n "home_process_title" }}</h2>
+    </header>
+    <ol class="steps">
+      {{- range $i, $s := $p.process }}
+      <li><span class="step-n">{{ printf "%02d" (add $i 1) }}</span><h3>{{ $s.t }}</h3><p>{{ $s.d }}</p></li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+
+{{/* ---------- Projects ---------- */}}
+<section class="section">
+  <div class="wrap">
+    <header class="section-head row">
+      <div>
+        <p class="eyebrow">{{ i18n "home_projects_eyebrow" }}</p>
+        <h2>{{ i18n "home_projects_title" }}</h2>
+      </div>
+      <a class="btn btn-outline" href="{{ (site.GetPage "/projects").RelPermalink }}">{{ i18n "cta_view_projects" }} {{ partial "icon.html" "arrow" }}</a>
+    </header>
+    <ul class="mosaic">
+      {{- range $i, $f := $p.featured }}
+      {{- $item := index (where site.Data.projects.items "file" $f) 0 }}
+      <li class="m-{{ $i }}">
+        <a href="{{ (site.GetPage "/projects").RelPermalink }}">
+        {{ partial "img.html" (dict "src" (printf "images/projects/%s" $f) "alt" (index $item $lang) "widths" (slice 360 600 900) "ratio" (cond (eq $i 0) 0.9 1.0) "sizes" "(min-width: 900px) 25vw, 50vw") }}
+        <span class="g-cap">{{ index $item $lang }}</span></a>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+
+{{/* ---------- Service area ---------- */}}
+<section class="section paper" id="areas">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">{{ i18n "home_areas_eyebrow" }}</p>
+      <h2>{{ i18n "home_areas_title" }}</h2>
+      <p class="lede">{{ i18n "home_areas_lede" }}</p>
+    </header>
+    {{ partial "map.html" . }}
+  </div>
+</section>
+
+{{/* ---------- Social ---------- */}}
+<section class="section">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">{{ i18n "home_social_eyebrow" }}</p>
+      <h2>{{ i18n "home_social_title" }}</h2>
+      <p class="lede">{{ i18n "home_social_lede" }}</p>
+    </header>
+    {{ partial "social.html" . }}
+  </div>
+</section>
+
+{{/* ---------- FAQ ---------- */}}
+{{- with site.GetPage "/faq" }}
+<section class="section paper">
+  <div class="wrap narrow">
+    <header class="section-head">
+      <p class="eyebrow">{{ i18n "home_faq_eyebrow" }}</p>
+      <h2>{{ i18n "home_faq_title" }}</h2>
+    </header>
+    {{ partial "faq-list.html" (dict "faqs" (first 5 .Params.faqs)) }}
+    <p class="center"><a class="text-link" href="{{ .RelPermalink }}">{{ .LinkTitle }} {{ partial "icon.html" "arrow" }}</a></p>
+  </div>
+</section>
+{{- end }}
+
+{{ partial "cta-band.html" . }}
+{{ end }}
+
+{{ define "scripts" }}{{ partial "map-scripts.html" . }}{{ end }}

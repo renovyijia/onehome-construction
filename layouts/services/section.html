@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{ partial "page-hero.html" . }}
+<section class="section">
+  <div class="wrap">
+    {{- with .Content }}<div class="prose intro">{{ . }}</div>{{ end }}
+    {{ partial "service-cards.html" . }}
+  </div>
+</section>
+{{- with site.GetPage "/multiplex" }}
+<section class="section dark">
+  <div class="wrap feature-row">
+    <div>
+      <p class="eyebrow light">{{ i18n "home_multiplex_eyebrow" }}</p>
+      <h2>{{ .Params.teaserTitle }}</h2>
+      <p class="lede">{{ .Params.teaser }}</p>
+    </div>
+    <a class="btn btn-light btn-lg" href="{{ .RelPermalink }}">{{ .LinkTitle }} {{ partial "icon.html" "arrow" }}</a>
+  </div>
+</section>
+{{- end }}
+{{ partial "cta-band.html" . }}
+{{ end }}

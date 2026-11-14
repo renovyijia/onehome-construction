@@ -1,0 +1,14 @@
+{{- $b := site.Data.business -}}
+{{- $lang := site.Language.Lang -}}
+{{- $pts := slice -}}
+{{- range $b.areas }}{{ $pts = $pts | append (dict "name" (index . $lang) "lat" .lat "lng" .lng) }}{{ end -}}
+<div class="areas">
+  <div class="map-frame">
+    <div class="map" data-map='{{ $pts | jsonify }}' role="img" aria-label="{{ i18n "home_areas_title" }}">
+      <noscript><p>{{ range $i, $a := $b.areas }}{{ if $i }}, {{ end }}{{ index $a $lang }}{{ end }}</p></noscript>
+    </div>
+  </div>
+  <ul class="area-list">
+    {{- range $b.areas }}<li>{{ partial "icon.html" "pin" }}<span>{{ index . $lang }}</span></li>{{ end }}
+  </ul>
+</div>

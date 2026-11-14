@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{ partial "page-hero.html" . }}
+<section class="section">
+  <div class="wrap narrow">
+    {{- with .Content }}<div class="prose intro">{{ . }}</div>{{ end }}
+    {{- $faqs := .Params.faqs }}
+    {{- range .Params.groups }}
+    <h2 class="faq-group" id="{{ .id }}">{{ .title }}</h2>
+    {{ partial "faq-list.html" (dict "faqs" (where $faqs "g" .id)) }}
+    {{- end }}
+  </div>
+</section>
+{{ partial "cta-band.html" . }}
+{{ end }}

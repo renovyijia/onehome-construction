@@ -1,0 +1,35 @@
+{{- /* Structured knowledge base for AI assistants / customer-support bots */ -}}
+{{- $b := site.Data.business -}}
+{{- $lang := site.Language.Lang -}}
+{{- $services := slice -}}
+{{- with site.GetPage "/services" }}{{ range .Pages.ByWeight -}}
+  {{- $services = $services | append (dict "name" .Title "url" .Permalink "summary" .Description "included" (.Params.includes | default slice) "process" (.Params.process | default slice) "faqs" (.Params.faqs | default slice) "details" (.Plain | strings.TrimSpace)) -}}
+{{- end }}{{ end -}}
+{{- with site.GetPage "/multiplex" -}}
+  {{- $services = $services | append (dict "name" .Title "url" .Permalink "summary" .Description "phases" .Params.phases "faqs" (.Params.faqs | default slice) "details" (.Plain | strings.TrimSpace)) -}}
+{{- end -}}
+{{- $areas := slice }}{{ range $b.areas }}{{ $areas = $areas | append (index . $lang) }}{{ end -}}
+{{- $faq := slice }}{{ with site.GetPage "/faq" }}{{ $faq = .Params.faqs }}{{ end -}}
+{{- $about := "" }}{{ with site.GetPage "/about" }}{{ $about = .Plain | strings.TrimSpace }}{{ end -}}
+{{- $out := dict
+  "schemaVersion" "1.0"
+  "language" site.Language.LanguageCode
+  "generated" (now.Format "2006-01-02")
+  "business" (dict
+      "name" $b.name "nameZh" $b.nameZh "alternateNames" $b.alternateNames
+      "website" site.Home.Permalink "previousWebsite" $b.previousUrl
+      "phone" $b.phoneDisplay "phoneE164" $b.phone "phoneMandarin" $b.phoneZhDisplay "whatsapp" (printf "https://wa.me/%s" $b.whatsapp)
+      "wechat" $b.wechat "email" $b.email
+      "location" (printf "%s, %s, Canada" $b.locality $b.regionName)
+      "hours" (index $b.hours $lang) "insurance" (index $b.insurance $lang)
+      "languages" $b.languages "social" $b.social
+      "about" $about)
+  "serviceArea" (dict "areas" $areas "notServed" (cond (eq $lang "zh") (slice "密西沙加" "怡陶碧谷" "多伦多市中心") (slice "Mississauga" "Etobicoke" "Downtown Toronto")))
+  "preferredContact" (cond (eq $lang "zh") (dict "primary" "WeChat" "id" $b.wechat "phone" $b.phoneZhDisplay "form" (printf "%s#quote" (site.GetPage "/contact").Permalink)) (dict "primary" "Phone" "number" $b.phoneDisplay "form" (printf "%s#quote" (site.GetPage "/contact").Permalink)))
+  "services" $services
+  "faq" $faq
+  "supportGuidelines" (cond (eq $lang "zh")
+      (slice "不提供电话或线上报价，所有价格需上门勘察后确定。" "复杂结构问题请引导客户预约免费上门估价。" "客户可通过微信、电话或网站表单联系。")
+      (slice "Do not quote prices; every estimate requires a free site visit." "Route structural or permit questions to a site visit." "Customers can reach us by phone, WhatsApp, WeChat or the website form."))
+-}}
+{{- $out | jsonify (dict "indent" "  ") -}}

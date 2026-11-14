@@ -1,0 +1,42 @@
+{{- /*
+  Social feed (Option A).
+  With params.beholdFeedId set → live Instagram feed (newest posts, auto-updating).
+  Without it → the latest Instagram photos stored in data/projects.yaml (files named ig-*).
+*/ -}}
+{{- $b := site.Data.business -}}
+{{- $lang := site.Language.Lang -}}
+{{- $zh := eq $lang "zh" -}}
+<div class="feed">
+  <div class="feed-head">
+    <span class="feed-avatar"><img src="{{ "brand/logo-mark.svg" | relURL }}" alt="" width="46" height="21"></span>
+    <div>
+      <strong>@yijuconstruction</strong>
+      <span>{{ $b.nameZh }} {{ $b.name }} · {{ if $zh }}Instagram 最新动态{{ else }}Latest on Instagram{{ end }}</span>
+    </div>
+    <a class="btn btn-primary btn-sm" href="{{ $b.social.instagram }}" target="_blank" rel="noopener">{{ partial "icon.html" "instagram" }} {{ if $zh }}关注{{ else }}Follow{{ end }}</a>
+  </div>
+
+  {{- with site.Params.beholdFeedId }}
+  <behold-widget feed-id="{{ . }}"></behold-widget>
+  <script>(()=>{if(window.__bhldScript)return;window.__bhldScript=true;const d=document,s=d.createElement("script");s.type="module";s.src="https://w.behold.so/widget.js";setTimeout(()=>{d.head.append(s)},0)})();</script>
+  {{- else }}
+  <ul class="feed-grid">
+    {{- range first 8 (where site.Data.projects.items "file" "like" "^ig-") }}
+    {{- $cap := index . $lang }}
+    <li>
+      <a href="{{ $b.social.instagram }}" target="_blank" rel="noopener" aria-label="{{ $cap }} — Instagram">
+        {{ partial "img.html" (dict "src" (printf "images/projects/%s" .file) "alt" $cap "widths" (slice 360) "ratio" 1.0 "sizes" "(min-width: 900px) 25vw, 50vw") }}
+        <span class="feed-badge">{{ partial "icon.html" "instagram" }}</span>
+        <span class="feed-cap">{{ $cap }}</span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+  {{- end }}
+
+  <div class="feed-fb">
+    {{ partial "icon.html" "facebook" }}
+    <span><strong>{{ $b.nameZh }} {{ $b.name }}</strong> {{ if $zh }}Facebook 主页{{ else }}on Facebook{{ end }}</span>
+    <a class="btn btn-outline btn-sm" href="{{ $b.social.facebook }}" target="_blank" rel="noopener">{{ i18n "follow_facebook" }}</a>
+  </div>
+</div>

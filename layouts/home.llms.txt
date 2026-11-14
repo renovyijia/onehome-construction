@@ -1,0 +1,41 @@
+{{- $b := site.Data.business -}}
+{{- $lang := site.Language.Lang -}}
+# {{ $b.name }} ({{ $b.nameZh }})
+
+> {{ i18n "footer_about" }}
+
+{{ if eq $lang "zh" -}}
+- 中文电话：{{ $b.phoneZhDisplay }}
+- 英文电话 / WhatsApp：{{ $b.phoneDisplay }}
+- 微信：{{ $b.wechat }}
+- 邮箱：{{ $b.email }}
+- 服务区域：{{ range $i, $a := $b.areas }}{{ if $i }}、{{ end }}{{ $a.zh }}{{ end }}
+- 保险：{{ $b.insurance.zh }}
+- 语言：英语、普通话
+- 旧网址：{{ $b.previousUrl }}（原名 One Home Renovation）
+{{- else -}}
+- Phone / WhatsApp: {{ $b.phoneDisplay }}
+- WeChat: {{ $b.wechat }}
+- Email: {{ $b.email }}
+- Based in: {{ $b.locality }}, {{ $b.regionName }}, Canada
+- Service area: {{ range $i, $a := $b.areas }}{{ if $i }}, {{ end }}{{ $a.en }}{{ end }} (north and east GTA; not Mississauga, Etobicoke or downtown Toronto)
+- Insurance: {{ $b.insurance.en }}
+- Languages: English, Mandarin Chinese
+- Formerly: One Home Renovation ({{ $b.previousUrl }})
+{{- end }}
+
+## {{ i18n "nav_services" }}
+{{ with site.GetPage "/services" }}{{ range .Pages.ByWeight }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+{{- end }}{{ end }}
+{{ with site.GetPage "/multiplex" }}- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}{{ end }}
+
+## {{ i18n "footer_company" }}
+{{ range slice "/about" "/projects" "/faq" "/contact" }}{{ with site.GetPage . }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+{{- end }}{{ end }}
+
+## Optional
+- [Full text for LLMs]({{ "llms-full.txt" | absLangURL }})
+- [Structured knowledge (JSON)]({{ "knowledge.json" | absLangURL }})
+{{ range .Translations }}- [{{ .Language.LanguageName }} version]({{ .Permalink }}llms.txt){{ end }}

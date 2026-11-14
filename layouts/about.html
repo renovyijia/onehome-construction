@@ -1,0 +1,32 @@
+{{ define "main" }}
+{{- $p := .Params -}}
+{{ partial "page-hero.html" . }}
+<section class="section">
+  <div class="wrap story-grid">
+    <article class="prose">{{ .Content }}</article>
+    <ol class="timeline">
+      {{- range $p.timeline }}<li><span class="tl-place">{{ .place }}</span><h3>{{ .title }}</h3><p>{{ .text }}</p></li>{{ end }}
+    </ol>
+  </div>
+</section>
+<section class="section paper">
+  <div class="wrap">
+    <header class="section-head"><p class="eyebrow">{{ $p.valuesEyebrow }}</p><h2>{{ $p.valuesTitle }}</h2></header>
+    <ul class="cards three">
+      {{- range $p.values }}<li class="card plain"><span class="sc-icon">{{ partial "icon.html" .icon }}</span><h3>{{ .t }}</h3><p>{{ .d }}</p></li>{{ end }}
+    </ul>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">{{ i18n "home_areas_eyebrow" }}</p>
+      <h2>{{ i18n "home_areas_title" }}</h2>
+      <p class="lede">{{ i18n "home_areas_lede" }}</p>
+    </header>
+    {{ partial "map.html" . }}
+  </div>
+</section>
+{{ partial "cta-band.html" . }}
+{{ end }}
+{{ define "scripts" }}{{ partial "map-scripts.html" . }}{{ end }}

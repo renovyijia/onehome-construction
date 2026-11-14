@@ -1,0 +1,118 @@
+nav_home: 首页
+nav_services: 服务项目
+nav_multiplex: 多户住宅
+nav_projects: 工程案例
+nav_about: 关于我们
+nav_faq: 常见问题
+nav_contact: 联系我们
+all_services: 全部服务
+skip: 跳到正文
+menu: 菜单
+close: 关闭
+
+cta_quote: 免费上门估价
+cta_quote_short: 免费估价
+cta_call: 电话
+cta_wechat: 加微信
+cta_whatsapp: WhatsApp
+cta_view_projects: 查看案例
+cta_learn: 了解详情
+cta_contact_us: 联系我们
+
+tag_line: 地基工程 · 装修翻新 · 多户住宅
+trust_family: 家族传承 · 世代匠心
+trust_wsib: WSIB 工伤保险
+trust_insured: 200万加元责任险
+trust_bilingual: 中英文沟通
+trust_areas: 大多伦多北部及东部
+
+home_services_eyebrow: 我们的专长
+home_services_title: 以地基为本的建筑工程
+home_services_lede: 装修中风险最高的部分往往在地面以下。我们从地基做起，并把同样的严谨带到每一处收尾细节。
+home_multiplex_eyebrow: 多伦多多户住宅专家
+home_process_eyebrow: 施工流程
+home_process_title: 从首次上门到最终验收，一个团队负责到底
+home_story_eyebrow: 我们的故事
+home_projects_eyebrow: 近期工程
+home_projects_title: 真实工地，真实作品
+home_areas_eyebrow: 服务区域
+home_areas_title: 服务大多伦多北部及东部
+home_areas_lede: 我们专注于能快速到达、并能亲自监工的社区。
+home_social_eyebrow: 工地最新动态
+home_social_title: 关注施工进度
+home_social_lede: 浇筑、框架、完工房间——我们会实时分享。
+home_faq_eyebrow: 常见问题
+home_faq_title: 直接的回答
+home_cta_title: 正在计划地基工程或装修？
+home_cta_lede: 告诉我们您的项目。我们会在一个工作日内回复，并免费上门估价。
+
+whats_included: 服务内容
+how_it_works: 施工流程
+related_projects: 相关案例
+common_questions: 常见问题
+other_services: 其他服务
+on_this_page: 本页内容
+
+projects_all: 全部
+projects_filter: 筛选案例
+view_photo: 查看图片
+previous: 上一张
+next: 下一张
+
+follow_facebook: 关注 Facebook
+follow_instagram: 关注 Instagram
+instagram_card: 在 Instagram 查看我们最新的浇筑与施工
+
+contact_title: 联系我们
+contact_primary: 最快的联系方式
+contact_call_us: 电话 / 短信
+contact_whatsapp: WhatsApp
+contact_wechat: 微信
+contact_email: 邮箱
+contact_hours: 营业时间
+contact_area: 公司位置
+copy: 复制
+copied: 已复制
+
+form_title: 预约免费估价
+form_lede: 留下几项基本信息，方便我们提前准备。一个工作日内回复。
+form_name: 姓名
+form_phone: 电话
+form_email: 邮箱
+form_wechat: 微信号
+form_service: 项目类型
+form_location: 项目地址或城市
+form_timeline: 计划何时开工？
+form_budget: 大约预算
+form_message: 项目描述
+form_message_ph: 例如：60年代平房地下室下挖2英尺，并改建合法出租单元。
+form_preferred: 希望的联系方式
+form_submit: 提交预约
+form_sending: 提交中…
+form_success: 谢谢！我们已收到您的预约，将在一个工作日内与您联系。
+form_error: 提交失败，请直接致电
+form_privacy: 您的信息仅用于回复本次咨询。
+form_select: 请选择…
+timeline_asap: 尽快
+timeline_3m: 3个月内
+timeline_6m: 3–6个月
+timeline_plan: 还在规划中
+budget_1: 5万加元以下
+budget_2: 5万 – 15万加元
+budget_3: 15万 – 50万加元
+budget_4: 50万加元以上
+budget_unsure: 暂不确定
+service_other: 其他
+
+footer_about: 亿居工程（OneHome Construction）是一家位于士嘉堡的家族建筑公司，专注地基、托底加固、结构改造及整屋翻新，服务大多伦多北部及东部地区。
+footer_services: 服务项目
+footer_company: 公司
+footer_contact: 联系方式
+footer_rights: 保留所有权利。
+footer_formerly: 原名 One Home Renovation（亿居装修）。
+
+breadcrumb_home: 首页
+not_found_title: 页面不存在
+not_found_text: 您访问的页面已移动或不存在。
+back_home: 返回首页
+lang_notice: English

@@ -1,0 +1,49 @@
+{{- $b := site.Data.business -}}
+{{- $lang := site.Language.Lang -}}
+# {{ $b.name }} ({{ $b.nameZh }}) — {{ if eq $lang "zh" }}完整资料{{ else }}full reference{{ end }}
+
+> {{ i18n "footer_about" }}
+
+Website: {{ site.Home.Permalink }}
+Phone/WhatsApp: {{ $b.phoneDisplay }} · Mandarin line: {{ $b.phoneZhDisplay }} · WeChat: {{ $b.wechat }} · Email: {{ $b.email }}
+Hours: {{ index $b.hours $lang }}
+Insurance: {{ index $b.insurance $lang }}
+Service area: {{ range $i, $a := $b.areas }}{{ if $i }}, {{ end }}{{ index $a $lang }}{{ end }}
+Facebook: {{ $b.social.facebook }}
+Instagram: {{ $b.social.instagram }}
+
+{{ $pages := slice -}}
+{{- with site.GetPage "/about" }}{{ $pages = $pages | append . }}{{ end -}}
+{{- with site.GetPage "/services" }}{{ $pages = $pages | append . }}{{ range .Pages.ByWeight }}{{ $pages = $pages | append . }}{{ end }}{{ end -}}
+{{- with site.GetPage "/multiplex" }}{{ $pages = $pages | append . }}{{ end -}}
+{{- with site.GetPage "/faq" }}{{ $pages = $pages | append . }}{{ end -}}
+{{- with site.GetPage "/contact" }}{{ $pages = $pages | append . }}{{ end -}}
+{{- range $pages }}
+---
+
+## {{ .Title }}
+URL: {{ .Permalink }}
+{{ with .Description }}{{ . }}{{ end }}
+
+{{ .Plain | strings.TrimSpace }}
+{{ with .Params.includes }}
+{{ i18n "whats_included" }}:
+{{ range . }}- {{ . | plainify }}
+{{ end }}{{ end -}}
+{{ with .Params.phases }}
+{{ range . }}### {{ .t }}
+{{ .short }}
+{{ range .items }}- {{ . }}
+{{ end }}
+{{ end }}{{ end -}}
+{{ with .Params.process }}
+{{ i18n "how_it_works" }}:
+{{ range $i, $s := . }}{{ add $i 1 }}. {{ $s.t }} — {{ $s.d }}
+{{ end }}{{ end -}}
+{{ with .Params.faqs }}
+{{ i18n "common_questions" }}:
+{{ range . }}Q: {{ .q }}
+A: {{ .a | plainify }}
+
+{{ end }}{{ end -}}
+{{- end }}

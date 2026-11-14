@@ -1,0 +1,52 @@
+# Single source of truth for business facts.
+# Used by: page templates, schema.org JSON-LD, llms.txt, knowledge.json.
+name: OneHome Construction
+nameZh: 亿居工程
+legalName: OneHome Construction
+alternateNames:
+  - One Home Construction
+  - 亿居工程
+  - OneHome Construction 亿居工程
+  - One Home Renovation
+  - 亿居装修
+url: https://onehomeconstruction.com
+previousUrl: https://onehomerenovation.ca
+phone: "+16479783136"
+phoneDisplay: "(647) 978-3136"
+# Mandarin line, shown on Chinese pages
+phoneZh: "+16478678801"
+phoneZhDisplay: "(647) 867-8801"
+email: onehomeconstruction2020@gmail.com
+wechat: okf2680okf
+whatsapp: "16479783136"
+locality: Scarborough
+region: ON
+regionName: Ontario
+country: CA
+geo:
+  lat: 43.7764
+  lng: -79.2318
+hours:
+  en: "Mon–Sat, 8:00 am – 6:00 pm"
+  zh: "周一至周六 上午8点 – 下午6点"
+openingHours: "Mo-Sa 08:00-18:00"
+insurance:
+  en: "WSIB covered · $2M liability insurance"
+  zh: "WSIB 工伤保险 · 200万加元责任险"
+social:
+  facebook: https://www.facebook.com/yijuonehomerenovation/
+  instagram: https://www.instagram.com/yijuconstruction/
+languages: ["English", "Mandarin Chinese (普通话)"]
+
+# Service areas — north & east GTA. Intentionally excludes Mississauga,
+# Etobicoke, Brampton, downtown Toronto, and Aurora/Newmarket/Stouffville/King.
+areas:
+  - { en: "North York",    zh: "北约克",     lat: 43.7615, lng: -79.4111 }
+  - { en: "Scarborough",   zh: "士嘉堡",     lat: 43.7764, lng: -79.2318 }
+  - { en: "East York",     zh: "东约克",     lat: 43.6911, lng: -79.3279 }
+  - { en: "Markham",       zh: "万锦",       lat: 43.8561, lng: -79.3370 }
+  - { en: "Richmond Hill", zh: "列治文山",   lat: 43.8828, lng: -79.4403 }
+  - { en: "Vaughan",       zh: "旺市",       lat: 43.8361, lng: -79.4983 }
+  - { en: "Thornhill",     zh: "桑希尔", lat: 43.8150, lng: -79.4230 }
+  - { en: "Pickering",     zh: "皮克林",     lat: 43.8384, lng: -79.0868 }
+  - { en: "Ajax",          zh: "阿贾克斯",   lat: 43.8509, lng: -79.0204 }

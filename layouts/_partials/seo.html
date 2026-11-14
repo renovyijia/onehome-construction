@@ -1,0 +1,38 @@
+{{- $siteTitle := site.Title -}}
+{{- $title := "" -}}
+{{- if .IsHome -}}
+  {{- $title = .Params.seoTitle | default $siteTitle -}}
+{{- else -}}
+  {{- $title = printf "%s | %s" (.Params.seoTitle | default .Title) $siteTitle -}}
+{{- end -}}
+{{- $desc := .Description | default .Summary | plainify | strings.TrimSpace | truncate 170 -}}
+{{- $img := .Params.ogImage | default site.Params.ogImage -}}
+{{- $imgURL := "" -}}
+{{- with resources.Get $img }}{{ $imgURL = (.Fill "1200x630 jpg q80 Smart").Permalink }}{{ else }}{{ $imgURL = $img | absURL }}{{ end -}}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Params.hreflang }}" href="{{ .Permalink }}">
+{{- end }}
+{{- range .AllTranslations }}{{ if eq .Language.Lang "en" }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+{{- end }}{{ end }}
+<meta name="robots" content="{{ if or .Params.noindex (not (strings.Contains site.BaseURL "onehomeconstruction.com")) }}noindex, follow{{ else }}index, follow, max-image-preview:large{{ end }}">
+<meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+<meta property="og:site_name" content="{{ site.Data.business.name }} {{ site.Data.business.nameZh }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $imgURL }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{{ replace site.Language.LanguageCode "-" "_" }}">
+{{- range .Translations }}
+<meta property="og:locale:alternate" content="{{ replace .Language.LanguageCode "-" "_" }}">
+{{- end }}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $imgURL }}">
+<meta name="format-detection" content="telephone=yes">

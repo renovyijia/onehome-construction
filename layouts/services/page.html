@@ -1,0 +1,68 @@
+{{ define "main" }}
+{{- $p := .Params -}}
+{{ partial "page-hero.html" . }}
+
+<section class="section">
+  <div class="wrap with-aside">
+    <article class="prose">
+      {{ .Content }}
+
+      {{- with $p.includes }}
+      <h2 id="included">{{ i18n "whats_included" }}</h2>
+      <ul class="checklist">
+        {{- range . }}<li>{{ partial "icon.html" "check" }}<span>{{ . | markdownify }}</span></li>{{ end }}
+      </ul>
+      {{- end }}
+    </article>
+    <aside class="aside">
+      <div class="card aside-card">
+        <h2 class="h4">{{ i18n "form_title" }}</h2>
+        <p class="small muted">{{ i18n "home_cta_lede" }}</p>
+        {{ partial "contact-cards.html" . }}
+        <a class="btn btn-primary btn-block" href="#quote">{{ i18n "cta_quote" }}</a>
+      </div>
+      <div class="card aside-card">
+        <h2 class="h4">{{ i18n "other_services" }}</h2>
+        <ul class="aside-links">
+          {{- range .Parent.Pages.ByWeight }}{{ if ne .RelPermalink $.RelPermalink }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}{{ end }}
+          {{- with site.GetPage "/multiplex" }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{{- with $p.process }}
+<section class="section paper">
+  <div class="wrap">
+    <header class="section-head"><p class="eyebrow">{{ i18n "how_it_works" }}</p><h2>{{ $p.processTitle | default (i18n "how_it_works") }}</h2></header>
+    <ol class="steps">
+      {{- range $i, $s := . }}<li><span class="step-n">{{ printf "%02d" (add $i 1) }}</span><h3>{{ $s.t }}</h3><p>{{ $s.d }}</p></li>{{ end }}
+    </ol>
+  </div>
+</section>
+{{- end }}
+
+{{- with $p.projectCats }}
+<section class="section">
+  <div class="wrap">
+    <header class="section-head row">
+      <div><p class="eyebrow">{{ i18n "related_projects" }}</p><h2>{{ i18n "home_projects_title" }}</h2></div>
+      <a class="btn btn-outline" href="{{ (site.GetPage "/projects").RelPermalink }}">{{ i18n "cta_view_projects" }} {{ partial "icon.html" "arrow" }}</a>
+    </header>
+    {{ partial "project-grid.html" (dict "cats" . "limit" 8) }}
+  </div>
+</section>
+{{- end }}
+
+{{- with $p.faqs }}
+<section class="section paper">
+  <div class="wrap narrow">
+    <header class="section-head"><p class="eyebrow">{{ i18n "common_questions" }}</p><h2>{{ $.Title }} — {{ i18n "nav_faq" }}</h2></header>
+    {{ partial "faq-list.html" (dict "faqs" . "open" 0) }}
+  </div>
+</section>
+{{- end }}
+
+{{ partial "cta-band.html" . }}
+{{ end }}

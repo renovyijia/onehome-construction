@@ -1,0 +1,31 @@
+{{- /* dict: cats (slice, optional), limit (int, optional), filter (bool), page */ -}}
+{{- $lang := site.Language.Lang -}}
+{{- $items := site.Data.projects.items -}}
+{{- with .cats }}{{ $items = where $items "cat" "in" . }}{{ end -}}
+{{- with .limit }}{{ $items = first . $items }}{{ end -}}
+{{- if .filter }}
+<div class="filters" role="toolbar" aria-label="{{ i18n "projects_filter" }}">
+  <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">{{ i18n "projects_all" }}</button>
+  {{- range site.Data.projects.categories }}
+  <button type="button" class="chip" data-filter="{{ .id }}" aria-pressed="false">{{ index . $lang }}</button>
+  {{- end }}
+</div>
+{{- end }}
+<ul class="gallery" data-gallery>
+  {{- range $items }}
+  {{- $src := printf "images/projects/%s" .file }}
+  {{- $cap := index . $lang }}
+  <li class="g-item" data-cat="{{ .cat }}">
+    <a href="{{ partial "img.html" (dict "src" $src "widths" (slice 1600) "returnURL" true) }}" data-lightbox data-caption="{{ $cap }}">
+      {{ partial "img.html" (dict "src" $src "alt" $cap "widths" (slice 360 600) "ratio" 0.8 "sizes" "(min-width: 1100px) 260px, (min-width: 700px) 33vw, 50vw") }}
+      <span class="g-cap">{{ $cap }}</span>
+    </a>
+  </li>
+  {{- end }}
+</ul>
+<dialog class="lightbox" data-lightbox-dialog aria-label="{{ i18n "view_photo" }}">
+  <button class="lb-btn lb-close" type="button" data-lb="close" aria-label="{{ i18n "close" }}">×</button>
+  <button class="lb-btn lb-prev" type="button" data-lb="prev" aria-label="{{ i18n "previous" }}">‹</button>
+  <figure><img alt="" data-lb-img><figcaption data-lb-cap></figcaption></figure>
+  <button class="lb-btn lb-next" type="button" data-lb="next" aria-label="{{ i18n "next" }}">›</button>
+</dialog>

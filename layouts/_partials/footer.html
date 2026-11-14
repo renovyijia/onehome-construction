@@ -1,0 +1,50 @@
+{{- $b := site.Data.business -}}
+{{- $lang := site.Language.Lang -}}
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="{{ "brand/logo-light.svg" | relURL }}" alt="{{ $b.name }} {{ $b.nameZh }}" width="240" height="181" loading="lazy">
+      <p>{{ i18n "footer_about" }}</p>
+      <p class="badges"><span>{{ partial "icon.html" "shield" }} {{ index $b.insurance $lang }}</span></p>
+    </div>
+    <div>
+      <h2 class="footer-h">{{ i18n "footer_services" }}</h2>
+      <ul class="footer-links">
+        {{- with site.GetPage "/services" }}{{ range .Pages.ByWeight }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}{{ end }}
+        {{- with site.GetPage "/multiplex" }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-h">{{ i18n "footer_company" }}</h2>
+      <ul class="footer-links">
+        {{- range slice "/about" "/projects" "/faq" "/contact" }}{{ with site.GetPage . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}{{ end }}
+      </ul>
+      <h2 class="footer-h">{{ i18n "home_areas_eyebrow" }}</h2>
+      <p class="footer-areas">{{ range $i, $a := $b.areas }}{{ if $i }} · {{ end }}{{ index $a $lang }}{{ end }}</p>
+    </div>
+    <div>
+      <h2 class="footer-h">{{ i18n "footer_contact" }}</h2>
+      <ul class="footer-contact">
+        {{- if eq $lang "zh" }}
+        <li><button type="button" class="linkish" data-wechat-open>{{ partial "icon.html" "wechat" }} {{ i18n "contact_wechat" }}: {{ $b.wechat }}</button></li>
+        <li><a href="tel:{{ $b.phoneZh }}">{{ partial "icon.html" "phone" }} 中文 {{ $b.phoneZhDisplay }}</a></li>
+        <li><a href="tel:{{ $b.phone }}">{{ partial "icon.html" "phone" }} English {{ $b.phoneDisplay }}</a></li>
+        {{- else }}
+        <li><a href="tel:{{ $b.phone }}">{{ partial "icon.html" "phone" }} {{ $b.phoneDisplay }}</a></li>
+        {{- end }}
+        <li><a href="https://wa.me/{{ $b.whatsapp }}" rel="noopener" target="_blank">{{ partial "icon.html" "whatsapp" }} WhatsApp</a></li>
+        <li><a href="mailto:{{ $b.email }}">{{ partial "icon.html" "mail" }} {{ $b.email }}</a></li>
+        <li>{{ partial "icon.html" "clock" }} {{ index $b.hours $lang }}</li>
+        <li>{{ partial "icon.html" "pin" }} {{ $b.locality }}, {{ $b.regionName }}</li>
+      </ul>
+      <div class="footer-social">
+        <a href="{{ $b.social.facebook }}" rel="noopener" target="_blank" aria-label="Facebook">{{ partial "icon.html" "facebook" }}</a>
+        <a href="{{ $b.social.instagram }}" rel="noopener" target="_blank" aria-label="Instagram">{{ partial "icon.html" "instagram" }}</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>© {{ now.Year }} {{ $b.name }} · {{ $b.nameZh }}. {{ i18n "footer_rights" }} {{ i18n "footer_formerly" }}</p>
+    <p><a href="{{ "llms.txt" | relLangURL }}">llms.txt</a> · <a href="{{ "sitemap.xml" | relURL }}">Sitemap</a></p>
+  </div>
+</footer>

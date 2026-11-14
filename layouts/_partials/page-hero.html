@@ -1,0 +1,18 @@
+{{- /* Inner-page hero. Context: page. Uses .Params.image, .Params.kicker, .Description */ -}}
+<section class="page-hero{{ if .Params.image }} has-image{{ end }}">
+  {{- with .Params.image }}
+  <div class="page-hero-media">{{ partial "img.html" (dict "src" . "alt" "" "widths" (slice 800 1200 1600 2000) "sizes" "100vw" "eager" true) }}</div>
+  {{- end }}
+  <div class="wrap page-hero-inner">
+    {{ partial "breadcrumbs.html" . }}
+    {{- with .Params.kicker }}<p class="eyebrow">{{ . }}</p>{{ end }}
+    <h1>{{ .Params.heading | default .Title | safeHTML }}</h1>
+    {{- with .Params.lede | default .Description }}<p class="lede">{{ . }}</p>{{ end }}
+    {{- if .Params.heroCta }}
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="{{ (site.GetPage "/contact").RelPermalink }}#quote">{{ i18n "cta_quote" }}</a>
+      {{ partial "secondary-cta.html" . }}
+    </div>
+    {{- end }}
+  </div>
+</section>

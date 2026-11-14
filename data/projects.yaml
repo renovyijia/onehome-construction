@@ -1,0 +1,60 @@
+# Project gallery. Files live in assets/images/projects/.
+# cat: foundation | structural | addition | kitchen | bathroom | interior | commercial
+# To add a photo: drop it in assets/images/projects/ and add a line here.
+categories:
+  - { id: foundation, en: "Foundations",      zh: "地基工程" }
+  - { id: structural, en: "Structural",       zh: "结构改造" }
+  - { id: addition,   en: "Additions",        zh: "加建扩建" }
+  - { id: kitchen,    en: "Kitchens",         zh: "厨房" }
+  - { id: bathroom,   en: "Bathrooms",        zh: "浴室" }
+  - { id: interior,   en: "Interiors",        zh: "室内装修" }
+  - { id: commercial, en: "Commercial",       zh: "商业项目" }
+
+items:
+  - { file: ig-concrete-pump-foundation-pour.jpg,     cat: foundation, en: "Concrete pump pour for new foundation walls", zh: "泵车浇筑新建地基墙" }
+  - { file: ig-foundation-poured-concrete-walls.jpg,  cat: foundation, en: "Poured concrete foundation walls, forms stripped", zh: "拆模后的现浇混凝土地基墙" }
+  - { file: ig-foundation-wall-forms-crew.jpg,        cat: foundation, en: "Crew setting foundation wall forms", zh: "施工队安装地基墙模板" }
+  - { file: ig-excavation-new-foundation.jpg,         cat: foundation, en: "Excavation for a new home foundation", zh: "新建住宅地基开挖" }
+  - { file: ig-footings-rebar-forms.jpg,              cat: foundation, en: "Footings with rebar and wall forms staged", zh: "地基底脚钢筋与墙模就位" }
+  - { file: ig-footings-layout.jpg,                   cat: foundation, en: "Footing layout before the pour", zh: "浇筑前的底脚放线" }
+  - { file: ig-foundation-wall-formwork.jpg,          cat: foundation, en: "Foundation wall formwork", zh: "地基墙模板体系" }
+  - { file: ig-foundation-formwork-detail.jpg,        cat: foundation, en: "Formwork bracing detail", zh: "模板支撑细节" }
+  - { file: ig-foundation-forms-staging.jpg,          cat: foundation, en: "Foundation forms staged on site", zh: "现场备好的地基模板" }
+  - { file: ig-foundation-wall-backfill-drainage.jpg, cat: foundation, en: "Foundation wall with drainage before backfill", zh: "回填前的地基墙及排水" }
+  - { file: foundation-footings-slab-formwork.jpg,    cat: foundation, en: "Footings and slab formwork", zh: "底脚与地坪模板" }
+  - { file: foundation-slab-rear-addition.jpg,        cat: foundation, en: "New slab for a rear addition", zh: "后院加建的新地坪" }
+  - { file: foundation-basement-floor-excavation.jpg, cat: foundation, en: "Basement floor excavation", zh: "地下室地面开挖" }
+  - { file: structural-steel-beam-post.jpg,           cat: structural, en: "Steel beam and post installation", zh: "钢梁钢柱安装" }
+  - { file: structural-steel-beam-open-concept.jpg,   cat: structural, en: "Steel beam for an open-concept layout", zh: "开放式格局的钢梁" }
+  - { file: structural-steel-commercial.jpg,          cat: structural, en: "Steel structure in a commercial renovation", zh: "商业改造中的钢结构" }
+  - { file: structural-framing-open-concept.jpg,      cat: structural, en: "Re-framing after wall removal", zh: "拆墙后的重新框架" }
+  - { file: structural-interior-demolition.jpg,       cat: structural, en: "Interior demolition down to structure", zh: "室内拆除至结构层" }
+  - { file: addition-rear-before.jpg,                 cat: addition,   en: "Rear addition — before", zh: "后院加建 — 施工前" }
+  - { file: addition-two-storey-framing.jpg,          cat: addition,   en: "Two-storey addition framing", zh: "两层加建框架" }
+  - { file: addition-second-storey-garage.jpg,        cat: addition,   en: "Second-storey and garage build", zh: "二层及车库加建" }
+  - { file: addition-rear-completed.jpg,              cat: addition,   en: "Rear addition — completed", zh: "后院加建 — 完工" }
+  - { file: kitchen-white-island.jpg,                 cat: kitchen,    en: "White kitchen with quartz island", zh: "白色厨房配石英石岛台" }
+  - { file: kitchen-open-concept-column.jpg,          cat: kitchen,    en: "Open-concept kitchen", zh: "开放式厨房" }
+  - { file: kitchen-open-concept-dining.jpg,          cat: kitchen,    en: "Kitchen opened to dining", zh: "厨房与餐厅打通" }
+  - { file: kitchen-two-tone-cabinets.jpg,            cat: kitchen,    en: "Two-tone cabinetry", zh: "双色橱柜" }
+  - { file: kitchen-grey-l-shape.jpg,                 cat: kitchen,    en: "L-shaped kitchen", zh: "L 型厨房" }
+  - { file: kitchen-galley-walkout.jpg,               cat: kitchen,    en: "Galley kitchen with walkout", zh: "带出口的走廊式厨房" }
+  - { file: bathroom-freestanding-tub.jpg,            cat: bathroom,   en: "Ensuite with freestanding tub", zh: "主卧浴室独立浴缸" }
+  - { file: bathroom-marble-glass-shower.jpg,         cat: bathroom,   en: "Marble-look glass shower", zh: "大理石纹玻璃淋浴房" }
+  - { file: bathroom-steam-shower-tub.jpg,            cat: bathroom,   en: "Glass shower and tub", zh: "淋浴房与浴缸" }
+  - { file: bathroom-walk-in-shower-brass.jpg,        cat: bathroom,   en: "Walk-in shower, brushed brass", zh: "拉丝金步入式淋浴" }
+  - { file: bathroom-led-mirror-shower.jpg,           cat: bathroom,   en: "Bathroom with LED mirror", zh: "LED 镜浴室" }
+  - { file: bathroom-floating-vanity.jpg,             cat: bathroom,   en: "Floating vanity", zh: "悬浮式浴室柜" }
+  - { file: bathroom-double-vanity.jpg,               cat: bathroom,   en: "Double vanity", zh: "双台盆浴室柜" }
+  - { file: bathroom-white-vanity.jpg,                cat: bathroom,   en: "White shaker vanity", zh: "白色浴室柜" }
+  - { file: bathroom-complete-renovation.jpg,         cat: bathroom,   en: "Full bathroom renovation", zh: "整体浴室翻新" }
+  - { file: ig-bathroom-green-powder-room.jpg,        cat: bathroom,   en: "Powder room with arched mirror", zh: "拱形镜化妆间" }
+  - { file: interior-staircase-refinish.jpg,          cat: interior,   en: "Staircase refinish", zh: "楼梯翻新" }
+  - { file: interior-stair-renovation.jpg,            cat: interior,   en: "Stair renovation", zh: "楼梯改造" }
+  - { file: exterior-entrance-railing.jpg,            cat: interior,   en: "Exterior entrance and railing", zh: "户外入口与栏杆" }
+  - { file: commercial-glass-partition-office.jpg,    cat: commercial, en: "Office fit-out with glass partitions", zh: "玻璃隔断办公室装修" }
+  - { file: commercial-glass-office.jpg,              cat: commercial, en: "Glass-walled offices", zh: "玻璃墙办公室" }
+  - { file: commercial-office-fitout-progress.jpg,    cat: commercial, en: "Office fit-out in progress", zh: "办公室装修施工中" }
+  - { file: commercial-fitout-drywall.jpg,            cat: commercial, en: "Commercial drywall and ceilings", zh: "商业石膏板与吊顶" }
+  - { file: commercial-timber-structure.jpg,          cat: commercial, en: "Commercial timber structure", zh: "商业木结构" }
+  - { file: commercial-building-exterior.jpg,         cat: commercial, en: "Commercial building exterior", zh: "商业建筑外观" }

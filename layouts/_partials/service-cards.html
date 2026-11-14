@@ -1,0 +1,28 @@
+{{- /* Grid of service cards. Context: any page; dict optional exclude (permalink) */ -}}
+{{- $exclude := "" -}}{{ if reflect.IsMap . }}{{ $exclude = .exclude }}{{ end -}}
+<ul class="cards">
+  {{- with site.GetPage "/services" }}{{ range .Pages.ByWeight }}
+  {{- if ne .RelPermalink $exclude }}
+  <li class="card service-card">
+    <a href="{{ .RelPermalink }}">
+      <span class="sc-icon">{{ partial "icon.html" (.Params.icon | default "foundation") }}</span>
+      {{- with .Params.kicker }}<span class="sc-kicker">{{ . }}</span>{{ end }}
+      <h3>{{ .LinkTitle }}</h3>
+      <p>{{ .Params.short | default .Description }}</p>
+      <span class="sc-more">{{ i18n "cta_learn" }} {{ partial "icon.html" "arrow" }}</span>
+    </a>
+  </li>
+  {{- end }}
+  {{- end }}{{ end }}
+  {{- with site.GetPage "/multiplex" }}{{ if ne .RelPermalink $exclude }}
+  <li class="card service-card feature">
+    <a href="{{ .RelPermalink }}">
+      <span class="sc-icon">{{ partial "icon.html" "building" }}</span>
+      <span class="sc-kicker">{{ .Params.kicker }}</span>
+      <h3>{{ .LinkTitle }}</h3>
+      <p>{{ .Params.teaserTitle }}</p>
+      <span class="sc-more">{{ i18n "cta_learn" }} {{ partial "icon.html" "arrow" }}</span>
+    </a>
+  </li>
+  {{- end }}{{ end }}
+</ul>

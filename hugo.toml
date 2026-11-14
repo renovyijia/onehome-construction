@@ -1,0 +1,101 @@
+baseURL = "https://onehomeconstruction.com/"
+title = "OneHome Construction"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+enableGitInfo = false
+disableKinds = ["taxonomy", "term"]
+summaryLength = 40
+timeout = "180s"
+
+# --- Languages -------------------------------------------------------------
+# English lives at /, Simplified Chinese at /zh/.
+# Pages are paired by file path (content/en/x.md <-> content/zh/x.md).
+[languages]
+  [languages.en]
+    languageName = "English"
+    languageCode = "en-CA"
+    title = "OneHome Construction"
+    weight = 1
+    contentDir = "content/en"
+    [languages.en.params]
+      hreflang = "en-CA"
+      langSwitchLabel = "中文"
+  [languages.zh]
+    languageName = "简体中文"
+    languageCode = "zh-CN"
+    title = "亿居工程 OneHome Construction"
+    weight = 2
+    contentDir = "content/zh"
+    [languages.zh.params]
+      hreflang = "zh-Hans"
+      langSwitchLabel = "EN"
+
+# --- Output formats for AI / LLM discovery ----------------------------------
+[mediaTypes]
+  [mediaTypes."text/plain"]
+    suffixes = ["txt"]
+
+[outputFormats]
+  [outputFormats.llms]
+    mediaType = "text/plain"
+    baseName = "llms"
+    isPlainText = true
+    notAlternative = true
+  [outputFormats.llmsfull]
+    mediaType = "text/plain"
+    baseName = "llms-full"
+    isPlainText = true
+    notAlternative = true
+  [outputFormats.knowledge]
+    mediaType = "application/json"
+    baseName = "knowledge"
+    isPlainText = true
+    notAlternative = true
+
+[outputs]
+  home = ["HTML", "llms", "llmsfull", "knowledge"]
+  section = ["HTML"]
+  page = ["HTML"]
+
+[sitemap]
+  changefreq = "monthly"
+  priority = 0.5
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[imaging]
+  quality = 78
+  resampleFilter = "Lanczos"
+  anchor = "Smart"
+
+[minify]
+  minifyOutput = true
+
+# --- Site-wide parameters ---------------------------------------------------
+# Business facts (phone, WeChat, service areas...) live in data/business.yaml
+# so the website, schema.org markup, llms.txt and knowledge.json all share one
+# source of truth.
+[params]
+  ogImage = "brand/og-image.jpg"
+  heroImage = "images/projects/addition-two-storey-framing.jpg"
+
+  # Contact form endpoint (Formspree). Update the notification email inside
+  # your Formspree dashboard to onehomeconstruction2020@gmail.com.
+  formAction = "https://formspree.io/f/mgvjenzo"
+
+  # Optional analytics: paste a GA4 Measurement ID (G-XXXXXXX) to enable.
+  ga4 = ""
+
+  # Optional Instagram live feed. Create a free feed at https://behold.so for
+  # @yijuconstruction and paste the feed ID here; until then a link card shows.
+  beholdFeedId = "8tTyIALKODFcg8ZBYPzE"
+
+  # Future AI customer-support widget. Paste the vendor's <script> snippet
+  # (Intercom Fin, Chatbase, Voiceflow, a custom Claude agent, ...). It is
+  # injected on every page before </body>. The bot can be trained on
+  # /knowledge.json and /llms-full.txt, which this site generates.
+  [params.chat]
+    enable = false
+    embed = ""

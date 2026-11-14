@@ -1,0 +1,7 @@
+{{ define "main" }}
+{{ partial "page-hero.html" . }}
+<section class="section">
+  <div class="wrap narrow prose">{{ .Content }}</div>
+</section>
+{{ partial "cta-band.html" . }}
+{{ end }}

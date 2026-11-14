@@ -1,0 +1,9 @@
+{{- /* dict: faqs (slice of {q,a}), open (int index to open, -1 none) */ -}}
+<div class="faq">
+  {{- range $i, $f := .faqs }}
+  <details class="faq-item"{{ if eq $i ($.open | default -1) }} open{{ end }}>
+    <summary><h3>{{ $f.q }}</h3><span class="faq-plus" aria-hidden="true"></span></summary>
+    <div class="faq-a">{{ $f.a | markdownify | replaceRE `href="/` (printf `href="%s` ("/" | relURL)) | safeHTML }}</div>
+  </details>
+  {{- end }}
+</div>

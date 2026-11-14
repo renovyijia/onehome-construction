@@ -1,0 +1,21 @@
+{{- /* Closing call-to-action with the quote form. Context: page */ -}}
+<section class="section cta-band" id="quote">
+  <div class="wrap cta-grid">
+    <div class="cta-copy">
+      <p class="eyebrow light">{{ i18n "cta_contact_us" }}</p>
+      <h2>{{ i18n "home_cta_title" }}</h2>
+      <p class="lede">{{ i18n "home_cta_lede" }}</p>
+      {{ partial "contact-cards.html" . }}
+      <ul class="trust-list">
+        <li>{{ partial "icon.html" "shield" }} {{ i18n "trust_wsib" }}</li>
+        <li>{{ partial "icon.html" "shield" }} {{ i18n "trust_insured" }}</li>
+        <li>{{ partial "icon.html" "globe" }} {{ i18n "trust_bilingual" }}</li>
+      </ul>
+    </div>
+    <div class="cta-form card">
+      <h3>{{ i18n "form_title" }}</h3>
+      <p class="muted small">{{ i18n "form_lede" }}</p>
+      {{ partial "contact-form.html" . }}
+    </div>
+  </div>
+</section>

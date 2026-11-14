@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{ partial "page-hero.html" . }}
+<section class="section">
+  <div class="wrap">
+    {{- with .Content }}<div class="prose intro">{{ . }}</div>{{ end }}
+    {{ partial "project-grid.html" (dict "filter" true) }}
+  </div>
+</section>
+<section class="section paper">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">{{ i18n "home_social_eyebrow" }}</p>
+      <h2>{{ i18n "home_social_title" }}</h2>
+      <p class="lede">{{ i18n "home_social_lede" }}</p>
+    </header>
+    {{ partial "social.html" . }}
+  </div>
+</section>
+{{ partial "cta-band.html" . }}
+{{ end }}

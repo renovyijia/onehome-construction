@@ -1,0 +1,38 @@
+{{- /* Language-specific primary contact: EN → phone first, ZH → WeChat first */ -}}
+{{- $b := site.Data.business -}}
+{{- $lang := site.Language.Lang -}}
+<div class="contact-cards">
+  {{- if eq $lang "zh" }}
+  <button type="button" class="contact-card primary" data-wechat-open>
+    <span class="cc-icon">{{ partial "icon.html" "wechat" }}</span>
+    <span class="cc-label">{{ i18n "contact_wechat" }}</span>
+    <span class="cc-value">{{ $b.wechat }}</span>
+  </button>
+  <a class="contact-card" href="tel:{{ $b.phoneZh }}" data-track="call-card-zh">
+    <span class="cc-icon">{{ partial "icon.html" "phone" }}</span>
+    <span class="cc-label">中文电话</span>
+    <span class="cc-value">{{ $b.phoneZhDisplay }}</span>
+  </a>
+  <a class="contact-card" href="tel:{{ $b.phone }}">
+    <span class="cc-icon">{{ partial "icon.html" "phone" }}</span>
+    <span class="cc-label">English · WhatsApp</span>
+    <span class="cc-value">{{ $b.phoneDisplay }}</span>
+  </a>
+  {{- else }}
+  <a class="contact-card primary" href="tel:{{ $b.phone }}" data-track="call-card">
+    <span class="cc-icon">{{ partial "icon.html" "phone" }}</span>
+    <span class="cc-label">{{ i18n "contact_call_us" }}</span>
+    <span class="cc-value">{{ $b.phoneDisplay }}</span>
+  </a>
+  <a class="contact-card" href="https://wa.me/{{ $b.whatsapp }}" target="_blank" rel="noopener">
+    <span class="cc-icon">{{ partial "icon.html" "whatsapp" }}</span>
+    <span class="cc-label">{{ i18n "contact_whatsapp" }}</span>
+    <span class="cc-value">{{ $b.phoneDisplay }}</span>
+  </a>
+  {{- end }}
+  <a class="contact-card" href="mailto:{{ $b.email }}">
+    <span class="cc-icon">{{ partial "icon.html" "mail" }}</span>
+    <span class="cc-label">{{ i18n "contact_email" }}</span>
+    <span class="cc-value cc-small">{{ $b.email }}</span>
+  </a>
+</div>

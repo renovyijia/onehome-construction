@@ -1,0 +1,33 @@
+{{- /*
+  Responsive WebP image from assets/.
+  dict: src (assets path), alt, widths (slice), ratio (w/h float, optional → crop),
+        sizes, class, eager (bool), returnURL (bool → just a URL of largest)
+*/ -}}
+{{- $img := resources.Get .src -}}
+{{- if $img -}}
+  {{- $widths := .widths | default (slice 480 800 1200 1600) -}}
+  {{- $ratio := .ratio -}}
+  {{- $max := $img.Width -}}
+  {{- if $ratio }}{{ $max = math.Min $img.Width (math.Floor (mul (float $img.Height) $ratio)) | int }}{{ end -}}
+  {{- $use := slice -}}
+  {{- range $widths }}{{ if le . $max }}{{ $use = $use | append . }}{{ end }}{{ end -}}
+  {{- if not $use }}{{ $use = slice $max }}{{ end -}}
+  {{- $set := slice -}}
+  {{- $last := "" -}}
+  {{- range $use -}}
+    {{- $r := "" -}}
+    {{- if $ratio -}}
+      {{- $h := int (math.Round (div (float .) $ratio)) -}}
+      {{- $r = $img.Fill (printf "%dx%d webp q74 Smart" . $h) -}}
+    {{- else -}}
+      {{- $r = $img.Resize (printf "%dx webp q74" .) -}}
+    {{- end -}}
+    {{- $set = $set | append (printf "%s %dw" $r.RelPermalink $r.Width) -}}
+    {{- $last = $r -}}
+  {{- end -}}
+  {{- if .returnURL -}}{{ $last.RelPermalink }}{{- else -}}
+<img src="{{ $last.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes | default "100vw" }}" width="{{ $last.Width }}" height="{{ $last.Height }}" alt="{{ .alt }}"{{ with .class }} class="{{ . }}"{{ end }}{{ if .eager }} loading="eager" fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+  {{- end -}}
+{{- else -}}
+  {{- warnf "img partial: missing %s" .src -}}
+{{- end -}}

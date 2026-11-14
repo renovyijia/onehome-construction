@@ -1,0 +1,55 @@
+{{- $b := site.Data.business -}}
+{{- $lang := site.Language.Lang -}}
+{{- $cur := . -}}
+{{- $other := "" -}}{{- $otherLang := "" -}}
+{{- range .Translations }}{{ $other = .RelPermalink }}{{ $otherLang = .Language.Lang }}{{ end -}}
+{{- if not $other -}}
+  {{- $otherLang = cond (eq $lang "en") "zh" "en" -}}
+  {{- $other = cond (eq $lang "en") "/zh/" "/" -}}
+{{- end -}}
+{{- $nav := slice
+  (dict "key" "nav_services"  "path" "/services")
+  (dict "key" "nav_multiplex" "path" "/multiplex")
+  (dict "key" "nav_projects"  "path" "/projects")
+  (dict "key" "nav_about"     "path" "/about")
+  (dict "key" "nav_faq"       "path" "/faq")
+  (dict "key" "nav_contact"   "path" "/contact")
+-}}
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ $b.name }} {{ $b.nameZh }} — {{ i18n "nav_home" }}">
+      <img src="{{ "brand/logo-header.svg" | relURL }}" alt="{{ $b.name }}" width="236" height="134">
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul>
+        {{- range $nav }}
+        {{- with site.GetPage .path }}
+        {{- $active := or (eq $cur.RelPermalink .RelPermalink) (and (eq .Section "services") (eq $cur.Section "services")) }}
+        <li{{ if eq .Section "services" }} class="has-sub"{{ end }}>
+          <a href="{{ .RelPermalink }}"{{ if $active }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+          {{- if and (eq .Section "services") .Pages }}
+          <ul class="sub">
+            {{- range .Pages.ByWeight }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+          </ul>
+          {{- end }}
+        </li>
+        {{- end }}
+        {{- end }}
+      </ul>
+      <div class="nav-mobile-extra">
+        <a class="btn btn-primary btn-block" href="{{ (site.GetPage "/contact").RelPermalink }}#quote">{{ i18n "cta_quote" }}</a>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href="{{ $other }}" hreflang="{{ $otherLang }}" lang="{{ $otherLang }}" data-lang="{{ $otherLang }}">{{ site.Language.Params.langSwitchLabel }}</a>
+      {{- if eq $lang "zh" }}
+      <button class="btn btn-primary btn-sm header-cta" type="button" data-wechat-open>{{ partial "icon.html" "wechat" }}<span>{{ i18n "cta_wechat" }}</span></button>
+      {{- else }}
+      <a class="btn btn-primary btn-sm header-cta" href="tel:{{ $b.phone }}" data-track="call-header">{{ partial "icon.html" "phone" }}<span>{{ $b.phoneDisplay }}</span></a>
+      {{- end }}
+      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" data-menu-toggle>
+        <span class="sr-only">{{ i18n "menu" }}</span><span class="bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>

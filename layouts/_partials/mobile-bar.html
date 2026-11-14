@@ -1,0 +1,10 @@
+{{- $b := site.Data.business -}}
+{{- $contact := site.GetPage "/contact" -}}
+<div class="mobile-bar" role="navigation" aria-label="{{ i18n "contact_primary" }}">
+  {{- if eq site.Language.Lang "zh" }}
+  <button type="button" class="mb-btn" data-wechat-open>{{ partial "icon.html" "wechat" }}<span>{{ i18n "cta_wechat" }}</span></button>
+  {{- else }}
+  <a class="mb-btn" href="tel:{{ $b.phone }}" data-track="call-mobilebar">{{ partial "icon.html" "phone" }}<span>{{ i18n "cta_call" }}</span></a>
+  {{- end }}
+  <a class="mb-btn mb-primary" href="{{ $contact.RelPermalink }}#quote">{{ partial "icon.html" "clipboard" }}<span>{{ i18n "cta_quote_short" }}</span></a>
+</div>

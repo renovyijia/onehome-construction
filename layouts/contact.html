@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{- $b := site.Data.business -}}
+{{- $lang := site.Language.Lang -}}
+{{ partial "page-hero.html" . }}
+<section class="section" id="quote">
+  <div class="wrap contact-grid">
+    <div class="card cta-form">
+      <h2 class="h3">{{ i18n "form_title" }}</h2>
+      <p class="muted small">{{ i18n "form_lede" }}</p>
+      {{ partial "contact-form.html" . }}
+    </div>
+    <div class="contact-side">
+      <h2 class="h4">{{ i18n "contact_primary" }}</h2>
+      {{ partial "contact-cards.html" . }}
+      <dl class="facts">
+        <div><dt>{{ partial "icon.html" "clock" }} {{ i18n "contact_hours" }}</dt><dd>{{ index $b.hours $lang }}</dd></div>
+        <div><dt>{{ partial "icon.html" "pin" }} {{ i18n "contact_area" }}</dt><dd>{{ $b.locality }}, {{ $b.regionName }}</dd></div>
+        <div><dt>{{ partial "icon.html" "shield" }} {{ i18n "trust_insured" }}</dt><dd>{{ index $b.insurance $lang }}</dd></div>
+      </dl>
+      <div class="prose small">{{ .Content }}</div>
+    </div>
+  </div>
+</section>
+<section class="section paper" id="areas">
+  <div class="wrap">
+    <header class="section-head"><p class="eyebrow">{{ i18n "home_areas_eyebrow" }}</p><h2>{{ i18n "home_areas_title" }}</h2></header>
+    {{ partial "map.html" . }}
+  </div>
+</section>
+{{ end }}
+{{ define "scripts" }}{{ partial "map-scripts.html" . }}{{ end }}

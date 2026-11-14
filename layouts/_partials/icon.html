@@ -1,0 +1,32 @@
+{{- /* Inline line icons, 24x24, stroke = currentColor */ -}}
+{{- $p := dict
+"phone" `<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>`
+"mail" `<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>`
+"whatsapp" `<path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2.2-1-1 1a5 5 0 0 1-2.7-2.7l1-1-1-2.2z"/>`
+"wechat" `<path d="M9.5 4C5.4 4 2 6.7 2 10.1c0 1.9 1 3.6 2.7 4.7L4 17l2.6-1.3c.9.3 1.9.4 2.9.4"/><path d="M15.5 9c3.6 0 6.5 2.4 6.5 5.3 0 1.6-.9 3-2.3 4l.5 1.9-2.2-1.1c-.8.2-1.6.3-2.5.3-3.6 0-6.5-2.4-6.5-5.3S11.9 9 15.5 9z"/><circle cx="7" cy="8.6" r=".6"/><circle cx="12" cy="8.6" r=".6"/><circle cx="13.4" cy="13.6" r=".5"/><circle cx="17.6" cy="13.6" r=".5"/>`
+"clock" `<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>`
+"pin" `<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>`
+"shield" `<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>`
+"check" `<path d="m5 12.5 4.5 4.5L19 7.5"/>`
+"arrow" `<path d="M5 12h14M13 6l6 6-6 6"/>`
+"clipboard" `<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>`
+"facebook" `<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>`
+"instagram" `<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>`
+"family" `<circle cx="8" cy="6" r="2.5"/><circle cx="16" cy="7" r="2"/><path d="M3.5 21v-5a4.5 4.5 0 0 1 9 0v5M12.5 21v-4a3.5 3.5 0 0 1 7 0v4"/>`
+"globe" `<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>`
+"underpin" `<path d="M3 9h18M5 9V5l7-3 7 3v4"/><path d="M4 9v6h16V9"/><path d="M6 15v6M10 15v6M14 15v6M18 15v6M3 21h18"/>`
+"foundation" `<path d="M3 20h18"/><path d="M5 20v-6h14v6"/><path d="M8 14V9h8v5"/><path d="M5 17h14"/><path d="M12 9V3"/>`
+"beam" `<path d="M3 5h18v3H3zM3 16h18v3H3z"/><path d="M12 8v8M8 8l4 4 4-4"/>`
+"addition" `<path d="M3 11 10 5l7 6"/><path d="M5 10v10h10V10"/><path d="M19 13v6M16 16h6"/>`
+"basement" `<path d="M3 10 12 3l9 7"/><path d="M5 9v5h14V9"/><path d="M3 14h18"/><path d="M5 14v7h14v-7"/><path d="M10 21v-4h4v4"/>`
+"renovate" `<path d="m14 4 6 6-3 3-6-6z"/><path d="m11 7-7 7v6h6l7-7"/><path d="M4 20 9 15"/>`
+"building" `<path d="M4 21V5l8-3 8 3v16"/><path d="M4 21h16"/><path d="M8 8h2M14 8h2M8 12h2M14 12h2M8 16h2M14 16h2"/>`
+"office" `<rect x="3" y="7" width="18" height="14" rx="1"/><path d="M8 7V4h8v3M3 13h18"/>`
+"permit" `<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="m9 14 2 2 4-4"/>`
+"ruler" `<path d="m3 17 14-14 4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>`
+"hardhat" `<path d="M3 17h18v2H3zM5 17a7 7 0 0 1 14 0"/><path d="M10 10V6h4v4"/>`
+"key" `<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>`
+"chat" `<path d="M4 5h16v11H9l-5 4z"/>`
+"menu" `<path d="M4 7h16M4 12h16M4 17h16"/>`
+-}}
+<svg class="icon icon-{{ . }}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ index $p . | safeHTML }}</svg>

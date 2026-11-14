@@ -1,0 +1,78 @@
+{{ define "main" }}
+{{- $p := .Params -}}
+{{ partial "page-hero.html" . }}
+
+<section class="section">
+  <div class="wrap with-aside">
+    <article class="prose">{{ .Content }}</article>
+    <aside class="aside">
+      {{- with $p.partnerText }}
+      <div class="card aside-card partner-card">
+        <p class="eyebrow">{{ $p.partnerEyebrow }}</p>
+        <h2 class="h4">{{ $p.partnerTitle }}</h2>
+        <p class="small muted">{{ . }}</p>
+        <a class="text-link" href="{{ (site.GetPage "/contact").RelPermalink }}#quote">{{ i18n "cta_quote" }} {{ partial "icon.html" "arrow" }}</a>
+      </div>
+      {{- end }}
+      <div class="card aside-card highlight">
+        <p class="eyebrow">{{ $p.typesTitle }}</p>
+        <ul class="type-list">
+          {{- range $p.types }}<li>{{ partial "icon.html" .icon }}<div><strong>{{ .t }}</strong><span>{{ .d }}</span></div></li>{{ end }}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section dark">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow light">{{ i18n "how_it_works" }}</p>
+      <h2>{{ $p.phasesTitle }}</h2>
+      <p class="lede">{{ $p.phasesLede }}</p>
+    </header>
+    <div class="phases">
+      {{- range $i, $ph := $p.phases }}
+      <div class="phase">
+        <div class="phase-head">
+          <span class="phase-n">{{ add $i 1 }}</span>
+          <div>{{ with $ph.by }}<span class="phase-by{{ if eq . "onehome" }} is-us{{ end }}">{{ if eq . "onehome" }}{{ site.Data.business.nameZh }} · {{ site.Data.business.name }}{{ else if eq . "partner" }}{{ $p.partnerLabel }}{{ else }}{{ $p.jointLabel }}{{ end }}</span>{{ end }}<h3>{{ $ph.t }}</h3><p>{{ $ph.short }}</p></div>
+        </div>
+        <ul>
+          {{- range $ph.items }}<li>{{ partial "icon.html" "check" }}<span>{{ . }}</span></li>{{ end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section paper">
+  <div class="wrap">
+    <header class="section-head"><p class="eyebrow">{{ $p.whyEyebrow }}</p><h2>{{ $p.whyTitle }}</h2></header>
+    <ul class="cards three">
+      {{- range $p.why }}<li class="card plain"><span class="sc-icon">{{ partial "icon.html" .icon }}</span><h3>{{ .t }}</h3><p>{{ .d }}</p></li>{{ end }}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <header class="section-head row">
+      <div><p class="eyebrow">{{ i18n "related_projects" }}</p><h2>{{ i18n "home_projects_title" }}</h2></div>
+    </header>
+    {{ partial "project-grid.html" (dict "cats" (slice "foundation" "structural" "addition") "limit" 8) }}
+  </div>
+</section>
+
+{{- with $p.faqs }}
+<section class="section paper">
+  <div class="wrap narrow">
+    <header class="section-head"><p class="eyebrow">{{ i18n "common_questions" }}</p><h2>{{ $.Title }} — {{ i18n "nav_faq" }}</h2></header>
+    {{ partial "faq-list.html" (dict "faqs" . "open" 0) }}
+  </div>
+</section>
+{{- end }}
+
+{{ partial "cta-band.html" . }}
+{{ end }}

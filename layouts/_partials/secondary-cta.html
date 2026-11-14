@@ -1,0 +1,6 @@
+{{- $b := site.Data.business -}}
+{{- if eq site.Language.Lang "zh" -}}
+<button type="button" class="btn btn-ghost btn-lg" data-wechat-open>{{ partial "icon.html" "wechat" }} {{ i18n "cta_wechat" }} {{ $b.wechat }}</button>
+{{- else -}}
+<a class="btn btn-ghost btn-lg" href="tel:{{ $b.phone }}" data-track="call-hero">{{ partial "icon.html" "phone" }} {{ $b.phoneDisplay }}</a>
+{{- end -}}

@@ -1,0 +1,75 @@
+{{- /* schema.org JSON-LD: business on every page, plus page-specific nodes */ -}}
+{{- $b := site.Data.business -}}
+{{- $lang := site.Language.Lang -}}
+{{- $home := site.Home -}}
+{{- $bizID := printf "%s#business" ("/" | absURL) -}}
+{{- $siteID := printf "%s#website" ("/" | absURL) -}}
+
+{{- $areas := slice -}}
+{{- range $b.areas }}{{ $areas = $areas | append (dict "@type" "City" "name" (printf "%s, ON" .en)) }}{{ end -}}
+
+{{- $offers := slice -}}
+{{- with site.GetPage "/services" }}{{ range .Pages.ByWeight }}
+  {{- $offers = $offers | append (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" .Title "url" .Permalink)) -}}
+{{- end }}{{ end -}}
+{{- with site.GetPage "/multiplex" }}
+  {{- $offers = $offers | append (dict "@type" "Offer" "itemOffered" (dict "@type" "Service" "name" .Title "url" .Permalink)) -}}
+{{- end -}}
+
+{{- $business := dict
+  "@type" (slice "GeneralContractor" "HomeAndConstructionBusiness")
+  "@id" $bizID
+  "name" $b.name
+  "alternateName" $b.alternateNames
+  "url" ("/" | absURL)
+  "logo" ("brand/logo-1200.png" | absURL)
+  "image" ("brand/og-image.jpg" | absURL)
+  "description" (i18n "footer_about")
+  "telephone" $b.phone
+  "email" $b.email
+  "priceRange" "$$"
+  "openingHours" $b.openingHours
+  "knowsLanguage" (slice "en" "zh")
+  "address" (dict "@type" "PostalAddress" "addressLocality" $b.locality "addressRegion" $b.region "addressCountry" $b.country)
+  "geo" (dict "@type" "GeoCoordinates" "latitude" $b.geo.lat "longitude" $b.geo.lng)
+  "areaServed" $areas
+  "sameAs" (slice $b.social.facebook $b.social.instagram)
+  "contactPoint" (slice
+      (dict "@type" "ContactPoint" "telephone" $b.phone "contactType" "sales" "availableLanguage" (slice "English") "areaServed" "CA")
+      (dict "@type" "ContactPoint" "telephone" $b.phoneZh "contactType" "sales" "availableLanguage" (slice "Chinese") "areaServed" "CA")
+  )
+  "hasOfferCatalog" (dict "@type" "OfferCatalog" "name" (i18n "nav_services") "itemListElement" $offers)
+-}}
+
+{{- $website := dict "@type" "WebSite" "@id" $siteID "url" ("/" | absURL) "name" site.Title "inLanguage" site.Language.LanguageCode "publisher" (dict "@id" $bizID) -}}
+
+{{- $graph := slice $business $website -}}
+
+{{- $webpage := dict "@type" "WebPage" "@id" (printf "%s#webpage" .Permalink) "url" .Permalink "name" (.Params.seoTitle | default .Title) "description" (.Description | default "") "inLanguage" site.Language.LanguageCode "isPartOf" (dict "@id" $siteID) "about" (dict "@id" $bizID) -}}
+{{- if .Lastmod }}{{ $webpage = merge $webpage (dict "dateModified" (.Lastmod.Format "2006-01-02")) }}{{ end -}}
+{{- $graph = $graph | append $webpage -}}
+
+{{- /* Breadcrumbs */ -}}
+{{- if not .IsHome -}}
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" (i18n "breadcrumb_home") "item" site.Home.Permalink) -}}
+  {{- $pos := 2 -}}
+  {{- range .Ancestors.Reverse }}{{ if not .IsHome }}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) }}{{ $pos = add $pos 1 }}
+  {{- end }}{{ end -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $crumbs) -}}
+{{- end -}}
+
+{{- /* Service pages */ -}}
+{{- if or (eq .Section "services") (eq .Params.layout "multiplex") }}{{ if .IsPage -}}
+  {{- $graph = $graph | append (dict "@type" "Service" "name" .Title "serviceType" (.Params.serviceType | default .Title) "description" .Description "url" .Permalink "provider" (dict "@id" $bizID) "areaServed" $areas "availableLanguage" (slice "English" "Chinese")) -}}
+{{- end }}{{ end -}}
+
+{{- /* FAQ */ -}}
+{{- with .Params.faqs -}}
+  {{- $qs := slice -}}
+  {{- range . }}{{ $qs = $qs | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" (.a | markdownify | plainify))) }}{{ end -}}
+  {{- $graph = $graph | append (dict "@type" "FAQPage" "mainEntity" $qs) -}}
+{{- end -}}
+
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="section notfound">
+  <div class="wrap narrow center">
+    <img src="{{ "brand/logo-mark.svg" | relURL }}" alt="" width="200" height="93">
+    <h1>{{ i18n "not_found_title" }}</h1>
+    <p class="lede">{{ i18n "not_found_text" }}</p>
+    <p><a class="btn btn-primary" href="{{ site.Home.RelPermalink }}">{{ i18n "back_home" }}</a>
+       <a class="btn btn-outline" href="{{ (site.GetPage "/contact").RelPermalink }}">{{ i18n "nav_contact" }}</a></p>
+  </div>
+</section>
+{{ end }}
