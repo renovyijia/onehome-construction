@@ -30,7 +30,12 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - name: Build
-        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+        # Always build with https, even before GitHub has issued the certificate.
+        run: |
+          BASE="${{ steps.pages.outputs.base_url }}"
+          BASE="https://${BASE#*://}"
+          echo "Building for $BASE/"
+          hugo --gc --minify --baseURL "$BASE/"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
