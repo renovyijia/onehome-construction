@@ -61,14 +61,22 @@ $$("[data-quote-form]").forEach((form) => {
     const original = btn.innerHTML;
     btn.disabled = true; btn.textContent = form.dataset.sending;
     status.className = "form-status"; status.textContent = "";
+    // Formspree refuses AJAX when the form has reCAPTCHA on (403) — then fall back to a
+    // normal POST, which shows Formspree's check page and still delivers the message.
+    const nativeSubmit = () => { track("generate_lead", { form: "quote", mode: "redirect" }); HTMLFormElement.prototype.submit.call(form); };
     try {
       const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
-      if (!res.ok) throw new Error(res.status);
-      form.reset();
-      status.classList.add("ok"); status.textContent = form.dataset.success;
-      track("generate_lead", { form: "quote" });
+      if (res.ok) {
+        form.reset();
+        status.classList.add("ok"); status.textContent = form.dataset.success;
+        track("generate_lead", { form: "quote" });
+      } else if (res.status === 422) {
+        status.classList.add("err"); status.textContent = form.dataset.error;
+      } else {
+        return nativeSubmit();
+      }
     } catch (err) {
-      status.classList.add("err"); status.textContent = form.dataset.error;
+      return nativeSubmit();
     } finally {
       btn.disabled = false; btn.innerHTML = original;
     }
