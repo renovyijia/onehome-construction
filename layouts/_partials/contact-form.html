@@ -1,7 +1,7 @@
 {{- $b := site.Data.business -}}
 {{- $zh := eq site.Language.Lang "zh" -}}
 <form class="quote-form" action="{{ site.Params.formAction }}" method="POST" data-quote-form
-      data-success="{{ i18n "form_success" }}" data-error="{{ i18n "form_error" }} {{ cond $zh $b.phoneZhDisplay $b.phoneDisplay }}." data-sending="{{ i18n "form_sending" }}">
+      data-success="{{ i18n "form_success" }}" data-error="{{ i18n "form_error" }} {{ $b.phoneDisplay }}." data-sending="{{ i18n "form_sending" }}">
   <input type="hidden" name="_subject" value="{{ if $zh }}[中文] 新估价请求 — 亿居工程网站{{ else }}New estimate request — OneHome Construction website{{ end }}">
   <input type="hidden" name="language" value="{{ site.Language.LanguageName }}">
   <input type="hidden" name="page" value="{{ .Permalink }}">

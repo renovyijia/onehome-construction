@@ -18,14 +18,14 @@
   "business" (dict
       "name" $b.name "nameZh" $b.nameZh "alternateNames" $b.alternateNames
       "website" site.Home.Permalink "previousWebsite" $b.previousUrl
-      "phone" $b.phoneDisplay "phoneE164" $b.phone "phoneMandarin" $b.phoneZhDisplay "whatsapp" (printf "https://wa.me/%s" $b.whatsapp)
+      "phone" $b.phoneDisplay "phoneE164" $b.phone "whatsapp" (printf "https://wa.me/%s" $b.whatsapp)
       "wechat" $b.wechat "email" $b.email
       "location" (printf "%s, %s, Canada" $b.locality $b.regionName)
       "hours" (index $b.hours $lang) "insurance" (index $b.insurance $lang)
       "languages" $b.languages "social" $b.social
       "about" $about)
   "serviceArea" (dict "areas" $areas "notServed" (cond (eq $lang "zh") (slice "密西沙加" "怡陶碧谷" "多伦多市中心") (slice "Mississauga" "Etobicoke" "Downtown Toronto")))
-  "preferredContact" (cond (eq $lang "zh") (dict "primary" "WeChat" "id" $b.wechat "phone" $b.phoneZhDisplay "form" (printf "%s#quote" (site.GetPage "/contact").Permalink)) (dict "primary" "Phone" "number" $b.phoneDisplay "form" (printf "%s#quote" (site.GetPage "/contact").Permalink)))
+  "preferredContact" (cond (eq $lang "zh") (dict "primary" "WeChat" "id" $b.wechat "phone" $b.phoneDisplay "form" (printf "%s#quote" (site.GetPage "/contact").Permalink)) (dict "primary" "Phone" "number" $b.phoneDisplay "form" (printf "%s#quote" (site.GetPage "/contact").Permalink)))
   "services" $services
   "faq" $faq
   "supportGuidelines" (cond (eq $lang "zh")

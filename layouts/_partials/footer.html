@@ -27,8 +27,7 @@
       <ul class="footer-contact">
         {{- if eq $lang "zh" }}
         <li><button type="button" class="linkish" data-wechat-open>{{ partial "icon.html" "wechat" }} {{ i18n "contact_wechat" }}: {{ $b.wechat }}</button></li>
-        <li><a href="tel:{{ $b.phoneZh }}">{{ partial "icon.html" "phone" }} 中文 {{ $b.phoneZhDisplay }}</a></li>
-        <li><a href="tel:{{ $b.phone }}">{{ partial "icon.html" "phone" }} English {{ $b.phoneDisplay }}</a></li>
+        <li><a href="tel:{{ $b.phone }}">{{ partial "icon.html" "phone" }} {{ $b.phoneDisplay }}</a></li>
         {{- else }}
         <li><a href="tel:{{ $b.phone }}">{{ partial "icon.html" "phone" }} {{ $b.phoneDisplay }}</a></li>
         {{- end }}

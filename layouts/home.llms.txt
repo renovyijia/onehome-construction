@@ -5,8 +5,7 @@
 > {{ i18n "footer_about" }}
 
 {{ if eq $lang "zh" -}}
-- 中文电话：{{ $b.phoneZhDisplay }}
-- 英文电话 / WhatsApp：{{ $b.phoneDisplay }}
+- 电话 / WhatsApp：{{ $b.phoneDisplay }}
 - 微信：{{ $b.wechat }}
 - 邮箱：{{ $b.email }}
 - 服务区域：{{ range $i, $a := $b.areas }}{{ if $i }}、{{ end }}{{ $a.zh }}{{ end }}

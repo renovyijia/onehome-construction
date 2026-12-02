@@ -8,14 +8,9 @@
     <span class="cc-label">{{ i18n "contact_wechat" }}</span>
     <span class="cc-value">{{ $b.wechat }}</span>
   </button>
-  <a class="contact-card" href="tel:{{ $b.phoneZh }}" data-track="call-card-zh">
+  <a class="contact-card" href="tel:{{ $b.phone }}" data-track="call-card-zh">
     <span class="cc-icon">{{ partial "icon.html" "phone" }}</span>
-    <span class="cc-label">中文电话</span>
-    <span class="cc-value">{{ $b.phoneZhDisplay }}</span>
-  </a>
-  <a class="contact-card" href="tel:{{ $b.phone }}">
-    <span class="cc-icon">{{ partial "icon.html" "phone" }}</span>
-    <span class="cc-label">English · WhatsApp</span>
+    <span class="cc-label">电话 · WhatsApp</span>
     <span class="cc-value">{{ $b.phoneDisplay }}</span>
   </a>
   {{- else }}

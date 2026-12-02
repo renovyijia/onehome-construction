@@ -35,8 +35,7 @@
   "areaServed" $areas
   "sameAs" (slice $b.social.facebook $b.social.instagram)
   "contactPoint" (slice
-      (dict "@type" "ContactPoint" "telephone" $b.phone "contactType" "sales" "availableLanguage" (slice "English") "areaServed" "CA")
-      (dict "@type" "ContactPoint" "telephone" $b.phoneZh "contactType" "sales" "availableLanguage" (slice "Chinese") "areaServed" "CA")
+      (dict "@type" "ContactPoint" "telephone" $b.phone "contactType" "sales" "availableLanguage" (slice "English" "Chinese") "areaServed" "CA")
   )
   "hasOfferCatalog" (dict "@type" "OfferCatalog" "name" (i18n "nav_services") "itemListElement" $offers)
 -}}

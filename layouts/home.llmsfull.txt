@@ -5,7 +5,7 @@
 > {{ i18n "footer_about" }}
 
 Website: {{ site.Home.Permalink }}
-Phone/WhatsApp: {{ $b.phoneDisplay }} · Mandarin line: {{ $b.phoneZhDisplay }} · WeChat: {{ $b.wechat }} · Email: {{ $b.email }}
+Phone/WhatsApp: {{ $b.phoneDisplay }} · WeChat: {{ $b.wechat }} · Email: {{ $b.email }}
 Hours: {{ index $b.hours $lang }}
 Insurance: {{ index $b.insurance $lang }}
 Service area: {{ range $i, $a := $b.areas }}{{ if $i }}, {{ end }}{{ index $a $lang }}{{ end }}
